@@ -66,6 +66,17 @@ class BlogRowsTest extends TestCase
         }
     }
 
+    public function test_the_share_rows_list_without_an_actor_and_draft_with_the_models_timeout(): void
+    {
+        $rows = collect(GrowthRoutes::TABLE)->keyBy(fn (array $r) => $r[0].' '.$r[1]);
+        $base = 'blog/posts/{id}/channels';
+
+        $this->assertSame(['GET', $base, 'api/v1/'.$base, false], $rows['GET '.$base]);
+        $this->assertSame(['POST', $base.'/{channel}', 'api/v1/'.$base.'/{channel}', true, 90], $rows['POST '.$base.'/{channel}'], 'drafting is a model call');
+        $this->assertSame(['PATCH', $base.'/{channel}', 'api/v1/'.$base.'/{channel}', true], $rows['PATCH '.$base.'/{channel}']);
+        $this->assertSame(['POST', $base.'/{channel}/copied', 'api/v1/'.$base.'/{channel}/copied', true], $rows['POST '.$base.'/{channel}/copied']);
+    }
+
     public function test_the_convert_row_forwards_the_actor_with_the_default_timeout(): void
     {
         $rows = collect(GrowthRoutes::TABLE)->keyBy(fn (array $r) => $r[0].' '.$r[1]);

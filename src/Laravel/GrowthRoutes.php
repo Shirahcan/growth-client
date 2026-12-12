@@ -238,6 +238,13 @@ final class GrowthRoutes
         // writing takes longer than the default 10, and a timeout here would read as "unreachable" while it still works.
         ['POST', 'blog/posts/{id}/linkedin', 'api/v1/blog/posts/{id}/linkedin', true, 90],
         ['POST', 'blog/posts/{id}/proofread', 'api/v1/blog/posts/{id}/proofread', true, 90],
+        // "Share this post" (growth templates mirror C2c): the post's LinkedIn post, LinkedIn article, Google Business
+        // update and Medium story. The list is a read; drafting is ONE model call on the admin's click (90 s, like
+        // linkedin); an edit and "copied" record who did it. Nothing is posted anywhere: the admin copies it out.
+        ['GET', 'blog/posts/{id}/channels', 'api/v1/blog/posts/{id}/channels', false],
+        ['POST', 'blog/posts/{id}/channels/{channel}', 'api/v1/blog/posts/{id}/channels/{channel}', true, 90],
+        ['PATCH', 'blog/posts/{id}/channels/{channel}', 'api/v1/blog/posts/{id}/channels/{channel}', true],
+        ['POST', 'blog/posts/{id}/channels/{channel}/copied', 'api/v1/blog/posts/{id}/channels/{channel}/copied', true],
         // A post written in the plain editor becomes a design (growth-service v0.53.0, pml HtmlToPml): no model call, so
         // the default timeout. Body {dry_run?: bool}; the actor is recorded.
         ['POST', 'blog/posts/{id}/convert', 'api/v1/blog/posts/{id}/convert', true],
