@@ -225,6 +225,13 @@ class FakeGrowth implements GrowthClient
         return ['results' => ['ai_hosts' => array_values($aiHosts)]];
     }
 
+    public function purgeTestData(array $actors): array
+    {
+        $this->record(__FUNCTION__, [$actors]);
+
+        return ['posts' => 0, 'campaigns' => 0, 'templates' => 0, 'templates_retired' => 0, 'pictures' => 0, 'landing_pages' => 0];
+    }
+
     private function dataFor(string $kind): array
     {
         return array_values(($this->data[$this->product] ?? [])[$kind] ?? []);

@@ -73,6 +73,22 @@ class ClientTest extends TestCase
         $this->assertSame(['id' => 7], $client->probe());
     }
 
+    public function test_purge_test_data_posts_the_people_and_returns_the_counts(): void
+    {
+        $removed = ['posts' => 2, 'campaigns' => 0, 'templates' => 1, 'templates_retired' => 0, 'pictures' => 0, 'landing_pages' => 0];
+        $client = $this->client([self::json(200, ['success' => true, 'message' => 'ok', 'data' => ['removed' => $removed]])]);
+
+        $this->assertSame($removed, $client->purgeTestData(['user:a', 'user:a', 'user:b']));
+        $request = $this->history[0]['request'];
+        $this->assertSame('POST', $request->getMethod());
+        $this->assertSame('/api/v1/test-data/purge', $request->getUri()->getPath());
+        $this->assertSame(['actors' => ['user:a', 'user:b']], json_decode((string) $request->getBody(), true));
+
+        // Nobody to clean up: no call at all.
+        $this->assertSame(0, array_sum($client->purgeTestData([])));
+        $this->assertCount(1, $this->history);
+    }
+
     public function test_a_revoked_key_is_a_reported_fault_and_never_shows_the_services_text(): void
     {
         try {

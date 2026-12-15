@@ -253,6 +253,15 @@ class GrowthServiceClient implements GrowthClient
         return $this->send('PUT', 'api/v1/settings/results', ['ai_hosts' => array_values($aiHosts), 'actor' => $actor]);
     }
 
+    public function purgeTestData(array $actors): array
+    {
+        if ($actors === []) {
+            return ['posts' => 0, 'campaigns' => 0, 'templates' => 0, 'templates_retired' => 0, 'pictures' => 0, 'landing_pages' => 0];
+        }
+
+        return (array) ($this->send('POST', 'api/v1/test-data/purge', ['actors' => array_values(array_unique($actors))])['removed'] ?? []);
+    }
+
     public function asProduct(string $product): static
     {
         $clone = clone $this;

@@ -83,4 +83,13 @@ interface GrowthClient
 
     /** @param list<string> $aiHosts  @param array{ref: string, name?: string} $actor */
     public function putResultsSettings(array $aiHosts, array $actor): array;
+
+    /**
+     * A product's test round cleaning up (growth-service 2026-12-15): removes what these TEST people made (posts, draft
+     * campaigns, templates, pictures, landing pages). Only ever by maker; the product decides who is test data.
+     *
+     * @param  list<string>  $actors  `user:<id>`, 1 to 50
+     * @return array{posts: int, campaigns: int, templates: int, templates_retired: int, pictures: int, landing_pages: int}
+     */
+    public function purgeTestData(array $actors): array;
 }
