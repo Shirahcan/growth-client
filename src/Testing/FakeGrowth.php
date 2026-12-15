@@ -203,6 +203,14 @@ class FakeGrowth implements GrowthClient
         return ['received' => count($events), 'added' => (int) (($this->data[$this->product] ?? [])['views_added'] ?? count($events))];
     }
 
+    /** Records the batch; every event counts as new. */
+    public function recordEngagement(array $events): array
+    {
+        $this->record(__FUNCTION__, [$events]);
+
+        return ['received' => count($events), 'added' => count($events)];
+    }
+
     public function results(string $period = '30d'): array
     {
         $this->record(__FUNCTION__, [$period]);

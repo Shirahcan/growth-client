@@ -12,7 +12,7 @@ class AudienceRowsTest extends TestCase
     {
         $rows = collect(GrowthRoutes::TABLE)->filter(fn (array $r) => str_starts_with($r[1], 'audience/') || $r[1] === 'settings/audience');
 
-        $this->assertCount(25, $rows);
+        $this->assertCount(30, $rows); // 30: a list opened (show, members, add, take off, export), 2026-12-16
         foreach ($rows as [$method, $path, $upstream, $actor]) {
             $this->assertSame('api/v1/'.$path, $upstream, "{$method} {$path} maps to its own service path");
             $isRead = $method === 'GET' || in_array($path, ['audience/estimate', 'audience/imports/preview'], true);
@@ -38,7 +38,7 @@ class AudienceRowsTest extends TestCase
     {
         $rows = collect(GrowthRoutes::TABLE)->filter(fn (array $r) => str_starts_with($r[1], 'campaigns'));
 
-        $this->assertCount(21, $rows); // 12 + the designed newsletter's 6 (N1d) + its prepare (N1g) + "As sent" (N1f) + the email check (B2b)
+        $this->assertCount(22, $rows); // 12 + the designed newsletter's 6 (N1d) + its prepare (N1g) + "As sent" (N1f) + the email check (B2b) + its stats (2026-12-16)
         foreach ($rows as [$method, $path, $upstream, $actor]) {
             $this->assertSame('api/v1/'.$path, $upstream);
             // A preview or a check of a design is a POST that changes nothing, like the estimate.

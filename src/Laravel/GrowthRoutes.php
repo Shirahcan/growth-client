@@ -211,6 +211,8 @@ final class GrowthRoutes
         ['DELETE', 'blog/posts/{id}', 'api/v1/blog/posts/{id}', true],
         // Duplicate post (growth-service, growth team ready P1): a draft copy to start the next post from.
         ['POST', 'blog/posts/{id}/duplicate', 'api/v1/blog/posts/{id}/duplicate', true],
+        // A post's stats (growth-service 2026-12-16): visits, engaged reads, actions, sources, a trend, conversions.
+        ['GET', 'blog/posts/{id}/stats', 'api/v1/blog/posts/{id}/stats', false],
         // S2c-1 (growth-service v0.41.0): publish now or at a time (optional `at` passes through), and unpublish.
         ['POST', 'blog/posts/{id}/publish', 'api/v1/blog/posts/{id}/publish', true],
         ['POST', 'blog/posts/{id}/unpublish', 'api/v1/blog/posts/{id}/unpublish', true],
@@ -263,6 +265,12 @@ final class GrowthRoutes
         ['POST', 'audience/lists', 'api/v1/audience/lists', true],
         ['PUT', 'audience/lists/{uuid}', 'api/v1/audience/lists/{uuid}', true],
         ['DELETE', 'audience/lists/{uuid}', 'api/v1/audience/lists/{uuid}', true],
+        // A list, opened (growth-service 2026-12-16): its stats, its people, add, take off, export.
+        ['GET', 'audience/lists/{uuid}', 'api/v1/audience/lists/{uuid}', false],
+        ['GET', 'audience/lists/{uuid}/members', 'api/v1/audience/lists/{uuid}/members', false],
+        ['POST', 'audience/lists/{uuid}/members', 'api/v1/audience/lists/{uuid}/members', true],
+        ['DELETE', 'audience/lists/{uuid}/members/{member}', 'api/v1/audience/lists/{uuid}/members/{member}', true],
+        ['GET', 'audience/lists/{uuid}/export', 'api/v1/audience/lists/{uuid}/export', false],
         ['GET', 'audience/segments', 'api/v1/audience/segments', false],
         ['POST', 'audience/segments', 'api/v1/audience/segments', true],
         ['PUT', 'audience/segments/{uuid}', 'api/v1/audience/segments/{uuid}', true],
@@ -303,6 +311,8 @@ final class GrowthRoutes
         ['PUT', 'campaigns/{uuid}', 'api/v1/campaigns/{uuid}', true],
         ['DELETE', 'campaigns/{uuid}', 'api/v1/campaigns/{uuid}', true],
         ['GET', 'campaigns/{uuid}/checks', 'api/v1/campaigns/{uuid}/checks', false],
+        // A newsletter's stats (growth-service 2026-12-16): delivery, opens, clicks by link, unsubscribes, bookings.
+        ['GET', 'campaigns/{uuid}/stats', 'api/v1/campaigns/{uuid}/stats', false],
         ['POST', 'campaigns/{uuid}/schedule', 'api/v1/campaigns/{uuid}/schedule', true],
         ['POST', 'campaigns/{uuid}/send', 'api/v1/campaigns/{uuid}/send', true],
         ['POST', 'campaigns/{uuid}/cancel', 'api/v1/campaigns/{uuid}/cancel', true],

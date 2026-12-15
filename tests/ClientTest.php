@@ -111,6 +111,16 @@ class ClientTest extends TestCase
         $this->assertSame(['actors' => ['user:a'], 'emails' => ['maria@qa.portify.test']], json_decode((string) $this->history[0]['request']->getBody(), true));
     }
 
+    public function test_engagement_is_sent_as_one_batch_and_its_counts_come_back(): void
+    {
+        $client = $this->client([self::json(200, ['success' => true, 'data' => ['received' => 2, 'added' => 1]])]);
+        $events = [['page_kind' => 'blog', 'page_ref' => 'ee', 'visitor_hash' => str_repeat('a', 64), 'kind' => 'read', 'occurred_on' => '2026-12-16']];
+
+        $this->assertSame(['received' => 2, 'added' => 1], $client->recordEngagement($events));
+        $this->assertSame('/api/v1/engagement', $this->history[0]['request']->getUri()->getPath());
+        $this->assertSame(['events' => $events], json_decode((string) $this->history[0]['request']->getBody(), true));
+    }
+
     public function test_a_revoked_key_is_a_reported_fault_and_never_shows_the_services_text(): void
     {
         try {

@@ -75,6 +75,12 @@ interface GrowthClient
     /** Views the product counted (G6a1): visitor hashes it made, never an IP. @return array{received: int, added: int} */
     public function recordViews(array $events): array;
 
+    /**
+     * What visitors did on a page (2026-12-16): `read` (an engaged read), `cta`, `share` (target = the channel),
+     * `outbound` (target = the host). Visitor hashes the product made, never an IP. @return array{received: int, added: int}
+     */
+    public function recordEngagement(array $events): array;
+
     /** The Results tab's numbers for a period (30d, month, quarter). @return array<string, mixed> */
     public function results(string $period = '30d'): array;
 

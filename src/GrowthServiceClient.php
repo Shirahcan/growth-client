@@ -232,6 +232,20 @@ class GrowthServiceClient implements GrowthClient
         return ['received' => (int) ($data['received'] ?? 0), 'added' => (int) ($data['added'] ?? 0)];
     }
 
+    /**
+     * What visitors did on a page (growth-service 2026-12-16): an engaged read, the call to action, a share, a source
+     * link. Insert-or-ignore on the service (one per visitor, page, kind, target and day), so a resend never double counts.
+     *
+     * @param  list<array{page_kind: string, page_ref: string, visitor_hash: string, kind: string, target?: string, occurred_on: string}>  $events  at most 500
+     * @return array{received: int, added: int}
+     */
+    public function recordEngagement(array $events): array
+    {
+        $data = $this->send('POST', 'api/v1/engagement', ['events' => array_values($events)]);
+
+        return ['received' => (int) ($data['received'] ?? 0), 'added' => (int) ($data['added'] ?? 0)];
+    }
+
     /** The Results tab's numbers for a period: 30d, month or quarter (G6a1). */
     public function results(string $period = '30d'): array
     {
