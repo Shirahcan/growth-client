@@ -103,6 +103,14 @@ class ClientTest extends TestCase
         $this->assertCount(1, $this->history);
     }
 
+    public function test_purge_test_data_sends_the_test_peoples_own_addresses_when_given(): void
+    {
+        $client = $this->client([self::json(200, ['success' => true, 'data' => ['removed' => ['subscribers' => 1]]])]);
+
+        $this->assertSame(['subscribers' => 1], $client->purgeTestData(['user:a'], ['maria@qa.portify.test', 'maria@qa.portify.test']));
+        $this->assertSame(['actors' => ['user:a'], 'emails' => ['maria@qa.portify.test']], json_decode((string) $this->history[0]['request']->getBody(), true));
+    }
+
     public function test_a_revoked_key_is_a_reported_fault_and_never_shows_the_services_text(): void
     {
         try {

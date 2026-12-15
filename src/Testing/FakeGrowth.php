@@ -225,9 +225,9 @@ class FakeGrowth implements GrowthClient
         return ['results' => ['ai_hosts' => array_values($aiHosts)]];
     }
 
-    public function purgeTestData(array $actors): array
+    public function purgeTestData(array $actors, array $emails = []): array
     {
-        $this->record(__FUNCTION__, [$actors]);
+        $this->record(__FUNCTION__, [$actors, $emails]);
 
         return ['posts' => 0, 'campaigns' => 0, 'templates' => 0, 'templates_retired' => 0, 'pictures' => 0, 'landing_pages' => 0];
     }

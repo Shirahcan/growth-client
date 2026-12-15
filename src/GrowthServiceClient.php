@@ -275,13 +275,17 @@ class GrowthServiceClient implements GrowthClient
         return $this->send('PUT', 'api/v1/settings/results', ['ai_hosts' => array_values($aiHosts), 'actor' => $actor]);
     }
 
-    public function purgeTestData(array $actors): array
+    public function purgeTestData(array $actors, array $emails = []): array
     {
-        if ($actors === []) {
+        if ($actors === [] && $emails === []) {
             return ['posts' => 0, 'campaigns' => 0, 'templates' => 0, 'templates_retired' => 0, 'pictures' => 0, 'landing_pages' => 0];
         }
+        $body = $actors !== [] ? ['actors' => array_values(array_unique($actors))] : [];
+        if ($emails !== []) {
+            $body['emails'] = array_values(array_unique(array_slice($emails, 0, 200)));
+        }
 
-        return (array) ($this->send('POST', 'api/v1/test-data/purge', ['actors' => array_values(array_unique($actors))])['removed'] ?? []);
+        return (array) ($this->send('POST', 'api/v1/test-data/purge', $body)['removed'] ?? []);
     }
 
     public function asProduct(string $product): static

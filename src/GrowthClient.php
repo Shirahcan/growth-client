@@ -89,7 +89,9 @@ interface GrowthClient
      * campaigns, templates, pictures, landing pages). Only ever by maker; the product decides who is test data.
      *
      * @param  list<string>  $actors  `user:<id>`, 1 to 50
-     * @return array{posts: int, campaigns: int, templates: int, templates_retired: int, pictures: int, landing_pages: int}
+     * @param  list<string>  $emails  the test people's own addresses (a subscriber on one is theirs), up to 200
+     * @return array<string, int> removed, by kind (posts, campaigns, templates, templates_retired, pictures,
+     *                            landing_pages, lists, segments, welcome_series, imports, subscribers)
      */
-    public function purgeTestData(array $actors): array;
+    public function purgeTestData(array $actors, array $emails = []): array;
 }
