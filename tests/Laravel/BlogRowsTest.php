@@ -36,6 +36,8 @@ class BlogRowsTest extends TestCase
         $this->assertMatchesRegularExpression('/^'.GrowthRoutes::SEGMENT.'$/', '0198f2c4-5a1b-7c3d-9e8f-0123456789ab', 'a post uuid fits a row segment');
         $this->assertSame(['POST', 'blog/posts/{id}/publish', 'api/v1/blog/posts/{id}/publish', true], $rows['POST blog/posts/{id}/publish']);
         $this->assertSame(['POST', 'blog/posts/{id}/unpublish', 'api/v1/blog/posts/{id}/unpublish', true], $rows['POST blog/posts/{id}/unpublish']);
+        // A copy carries the actor: the new draft names who made it.
+        $this->assertSame(['POST', 'blog/posts/{id}/duplicate', 'api/v1/blog/posts/{id}/duplicate', true], $rows['POST blog/posts/{id}/duplicate']);
     }
 
     public function test_the_document_rows_mirror_the_services_s3c_routes(): void
