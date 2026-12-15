@@ -32,6 +32,28 @@ class GrowthServiceClient implements GrowthClient
         $this->http ??= new Guzzle(['base_uri' => rtrim($this->baseUrl, '/').'/', 'timeout' => $this->timeout]);
     }
 
+    /** @var (callable(): ?string)|null */
+    private $mailHold = null;
+
+    /** Where the current test-mail hold comes from ({@see Delivery\MailHoldAdapter::current()}); null = never held. */
+    public function holdMailWith(?callable $current): static
+    {
+        $this->mailHold = $current;
+
+        return $this;
+    }
+
+    /** @return array<string, string> the hold header for this request, when the product is holding mail */
+    private function holdHeader(): array
+    {
+        if ($this->mailHold === null) {
+            return [];
+        }
+        $hold = ($this->mailHold)();
+
+        return is_string($hold) && $hold !== '' && strlen($hold) <= 255 ? [Delivery\MailHoldAdapter::HEADER => $hold] : [];
+    }
+
     /**
      * The proxy's door (G2b): one whitelisted call, answered with the service's own status and body so
      * a 422 lands beside its field. Only transport failures throw. `$estate` sends the estate key
@@ -49,7 +71,7 @@ class GrowthServiceClient implements GrowthClient
         }
 
         $options = [
-            'headers' => ['Authorization' => 'Bearer '.($estate ? $this->estateKey : $this->trustKey), 'Accept' => 'application/json'],
+            'headers' => ['Authorization' => 'Bearer '.($estate ? $this->estateKey : $this->trustKey), 'Accept' => 'application/json'] + $this->holdHeader(),
             'http_errors' => false,
         ];
         if ($timeout !== null) {
@@ -280,7 +302,7 @@ class GrowthServiceClient implements GrowthClient
     protected function send(string $method, string $path, array $body = []): array
     {
         $query = $this->asProduct !== null ? ['as_product' => $this->asProduct] : [];
-        $options = ['headers' => ['Authorization' => 'Bearer '.$this->trustKey, 'Accept' => 'application/json'], 'http_errors' => false];
+        $options = ['headers' => ['Authorization' => 'Bearer '.$this->trustKey, 'Accept' => 'application/json'] + $this->holdHeader(), 'http_errors' => false];
 
         if ($method === 'GET') {
             $query += $body;

@@ -28,12 +28,19 @@ class GrowthClientServiceProvider extends ServiceProvider
                 );
             }
 
-            return new GrowthServiceClient(
+            $client = new GrowthServiceClient(
                 baseUrl: (string) config('growth-client.base_url'),
                 trustKey: $key,
                 timeout: (int) config('growth-client.timeout', 10),
                 estateKey: (string) config('growth-client.estate_key', ''),
             );
+
+            // The product's test-mail hold, read per request (it changes as test work starts and ends).
+            return $client->holdMailWith(function (): ?string {
+                $adapter = Delivery\MailHold::adapter();
+
+                return $adapter?->current();
+            });
         });
 
         // Product code types against the interface; the proxy needs the concrete forward().

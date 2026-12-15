@@ -77,6 +77,13 @@ return [
     'revalidate' => null,
 
     /*
+    | The product's test-mail hold: a class implementing Delivery\MailHoldAdapter. While it names a hold, every request
+    | carries it and growth-service hands that work's emails back (signed `held-mail` webhook) instead of sending them.
+    | Null = growth-service's mail is never held.
+    */
+    'mail_hold' => null,
+
+    /*
     | Extra ADVISORY readiness checks this product adds to a post (S4): a class implementing
     | Posts\PostChecksAdapter. Never a lock (the service forces required = false); null = no product checks.
     */

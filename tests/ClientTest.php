@@ -46,6 +46,20 @@ class ClientTest extends TestCase
         $this->assertSame('', $request->getUri()->getQuery(), 'the key never travels in the URL');
     }
 
+    public function test_a_test_mail_hold_rides_every_request_only_while_the_product_holds(): void
+    {
+        $hold = 'walk:w1:t1.sig';
+        $client = $this->client([self::json(200, ['product' => 'portify']), self::json(200, ['product' => 'portify'])])
+            ->holdMailWith(function () use (&$hold) { return $hold; });
+
+        $client->whoami();
+        $hold = null;
+        $client->whoami();
+
+        $this->assertSame('walk:w1:t1.sig', $this->history[0]['request']->getHeaderLine('X-Growth-Mail-Hold'));
+        $this->assertFalse($this->history[1]['request']->hasHeader('X-Growth-Mail-Hold'), 'no hold, no header');
+    }
+
     public function test_as_product_adds_the_query_on_a_new_client_and_leaves_the_original_alone(): void
     {
         $client = $this->client([

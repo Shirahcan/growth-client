@@ -401,6 +401,8 @@ final class GrowthRoutes
         Route::post(rtrim($uri, '/').'/knowledge/upsert', [KnowledgeSinkController::class, 'upsert'])->name('webhooks.growth-service.knowledge.upsert');
         Route::post(rtrim($uri, '/').'/knowledge/remove', [KnowledgeSinkController::class, 'remove'])->name('webhooks.growth-service.knowledge.remove');
         Route::post(rtrim($uri, '/').'/revalidate', RevalidateController::class)->name('webhooks.growth-service.revalidate');
+        // An email the service held for the product's test work (Delivery\MailHoldAdapter), filed where the tester reads it.
+        Route::post(rtrim($uri, '/').'/held-mail', \Shirahcan\GrowthClient\Laravel\Http\HeldMailController::class)->name('webhooks.growth-service.held-mail');
         // S4: the product's extra ADVISORY readiness checks for a post (never a lock; fail-open).
         Route::post(rtrim($uri, '/').'/posts/checks', PostChecksController::class)->name('webhooks.growth-service.posts.checks');
         // G4d1: the product's people groups (catalogue, expand to email hashes, search), signed like facts.
