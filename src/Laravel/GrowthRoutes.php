@@ -87,6 +87,8 @@ final class GrowthRoutes
         // Google search numbers for the product's pages (2026-12-16): every page, one page, and where they come from.
         ['GET', 'search/pages', 'api/v1/search/pages', false],
         ['GET', 'search/page', 'api/v1/search/page', false],
+        // The problems Google reports (indexing reasons, mobile, rich results, sitemaps) and Core Web Vitals.
+        ['GET', 'search/issues', 'api/v1/search/issues', false],
         ['GET', 'search/settings', 'api/v1/search/settings', false],
         ['PUT', 'search/settings', 'api/v1/search/settings', true],
         // G6c4: what led to paid work (first and last touch, counts only).
