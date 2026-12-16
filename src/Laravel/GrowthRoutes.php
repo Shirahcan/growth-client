@@ -84,6 +84,11 @@ final class GrowthRoutes
         // Results (G6a4): the numbers a Results tab shows, and the AI host list views are classified with.
         ['GET', 'results', 'api/v1/results', false],
         ['GET', 'results/posts', 'api/v1/results/posts', false],
+        // Google search numbers for the product's pages (2026-12-16): every page, one page, and where they come from.
+        ['GET', 'search/pages', 'api/v1/search/pages', false],
+        ['GET', 'search/page', 'api/v1/search/page', false],
+        ['GET', 'search/settings', 'api/v1/search/settings', false],
+        ['PUT', 'search/settings', 'api/v1/search/settings', true],
         // G6c4: what led to paid work (first and last touch, counts only).
         ['GET', 'results/attribution', 'api/v1/results/attribution', false],
         // G6d: AI answer visibility; the check and the questions carry the admin who asked.
