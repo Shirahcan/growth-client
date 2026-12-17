@@ -306,6 +306,8 @@ final class GrowthRoutes
         ['POST', 'announcements/{uuid}/publish', 'api/v1/announcements/{uuid}/publish', true],
         ['POST', 'announcements/{uuid}/schedule', 'api/v1/announcements/{uuid}/schedule', true],
         ['POST', 'announcements/{uuid}/end', 'api/v1/announcements/{uuid}/end', true],
+        // 2026-12-17: archive (out of the default list, kept on record; one still showing is ended first).
+        ['POST', 'announcements/{uuid}/archive', 'api/v1/announcements/{uuid}/archive', true],
         // G5d1: newsletters and alerts on the service. The delivery report and the sender stay server-side.
         ['GET', 'campaigns', 'api/v1/campaigns', false],
         ['POST', 'campaigns', 'api/v1/campaigns', true],
