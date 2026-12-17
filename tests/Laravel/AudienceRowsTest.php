@@ -24,7 +24,7 @@ class AudienceRowsTest extends TestCase
     {
         $rows = collect(GrowthRoutes::TABLE)->filter(fn (array $r) => str_starts_with($r[1], 'announcements'));
 
-        $this->assertCount(7, $rows);
+        $this->assertCount(8, $rows); // 8: archive, 2026-12-17
         foreach ($rows as [$method, $path, $upstream, $actor]) {
             $this->assertSame('api/v1/'.$path, $upstream);
             $isRead = $method === 'GET' || $path === 'announcements/estimate';
