@@ -428,6 +428,8 @@ final class GrowthRoutes
         Route::post(rtrim($uri, '/').'/segments/search', [SegmentsController::class, 'search'])->name('webhooks.growth-service.segments.search');
         // G5c3a: how many of the product's own users an announcement would reach (only the product can count them).
         Route::post(rtrim($uri, '/').'/announcements/reach', AnnouncementReachController::class)->name('webhooks.growth-service.announcements.reach');
+        // Who an announcement's email goes to (2026-12-17: the service sends it), resolved the same way as the reach.
+        Route::post(rtrim($uri, '/').'/announcements/recipients', \Shirahcan\GrowthClient\Laravel\Http\AnnouncementRecipientsController::class)->name('webhooks.growth-service.announcements.recipients');
         // G6a2: when the service's subscribers last became the product's customers.
         Route::post(rtrim($uri, '/').'/conversions', ConversionsController::class)->name('webhooks.growth-service.conversions');
         Route::post(rtrim($uri, '/').'/paid-work', \Shirahcan\GrowthClient\Laravel\Http\PaidWorkController::class)->name('webhooks.growth-service.paid-work');

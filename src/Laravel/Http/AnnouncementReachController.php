@@ -6,6 +6,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Shirahcan\GrowthClient\Facts\FactsUnavailable;
+use Shirahcan\GrowthClient\Laravel\Http\Concerns\ReadsAnnouncementTarget;
 use Shirahcan\GrowthClient\Laravel\Http\Concerns\VerifiesServiceRead;
 use Shirahcan\GrowthClient\Segments\AnnouncementReachAdapter;
 
@@ -15,9 +16,8 @@ use Shirahcan\GrowthClient\Segments\AnnouncementReachAdapter;
  */
 class AnnouncementReachController extends Controller
 {
+    use ReadsAnnouncementTarget;
     use VerifiesServiceRead;
-
-    public const MAX_PICKS = 500;
 
     public function __invoke(Request $request): JsonResponse
     {
@@ -25,27 +25,9 @@ class AnnouncementReachController extends Controller
             return $refused;
         }
         $body = json_decode($request->getContent(), true);
-        $target = is_array($body) && is_array($body['target'] ?? null) ? $body['target'] : null;
-        $mode = $target['mode'] ?? null;
-        if ($target === null || ! in_array($mode, ['all', 'specific'], true)) {
-            return $this->invalid('target.mode must be all or specific');
-        }
-        $clean = ['mode' => $mode, 'include' => [], 'exclude' => []];
-        foreach (['include', 'exclude'] as $side) {
-            $picks = $target[$side] ?? [];
-            if (! is_array($picks) || ! array_is_list($picks) || count($picks) > self::MAX_PICKS) {
-                return $this->invalid("target.{$side} must be a list of at most ".self::MAX_PICKS.' picks');
-            }
-            foreach ($picks as $p) {
-                $type = is_array($p) ? ($p['type'] ?? null) : null;
-                if ($type === 'segment' && is_string($p['segment'] ?? null)) {
-                    $clean[$side][] = ['type' => 'segment', 'segment' => $p['segment']];
-                } elseif ($type === 'user' && is_string($p['user_type'] ?? null) && is_scalar($p['user_id'] ?? null)) {
-                    $clean[$side][] = ['type' => 'user', 'user_type' => $p['user_type'], 'user_id' => (string) $p['user_id']];
-                } else {
-                    return $this->invalid('each pick is a segment or a user');
-                }
-            }
+        $clean = $this->cleanTarget(is_array($body) ? ($body['target'] ?? null) : null);
+        if (is_string($clean)) {
+            return $this->invalid($clean);
         }
 
         try {

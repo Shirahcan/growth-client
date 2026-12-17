@@ -107,6 +107,13 @@ return [
     'announcement_reach' => null,
 
     /*
+    | Who an announcement's email goes to, a page at a time: a class implementing
+    | Segments\AnnouncementRecipientsAdapter (resolved as the reach is, leaving out anyone whose own preferences refuse
+    | it). Null = the signed recipients route answers "not available" and the service sends no announcement email.
+    */
+    'announcement_recipients' => null,
+
+    /*
     | G6a2: when each address last became this product's customer: a class implementing
     | Conversions\ConversionsAdapter. Null = the signed conversions route answers "not available".
     */
