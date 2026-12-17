@@ -308,6 +308,8 @@ final class GrowthRoutes
         ['POST', 'announcements/{uuid}/end', 'api/v1/announcements/{uuid}/end', true],
         // 2026-12-17: archive (out of the default list, kept on record; one still showing is ended first).
         ['POST', 'announcements/{uuid}/archive', 'api/v1/announcements/{uuid}/archive', true],
+        // 2026-12-17: one announcement, so the wizard opens on a draft to finish it.
+        ['GET', 'announcements/{uuid}', 'api/v1/announcements/{uuid}', false],
         // G5d1: newsletters and alerts on the service. The delivery report and the sender stay server-side.
         ['GET', 'campaigns', 'api/v1/campaigns', false],
         ['POST', 'campaigns', 'api/v1/campaigns', true],
