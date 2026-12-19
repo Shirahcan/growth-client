@@ -205,6 +205,12 @@ final class GrowthRoutes
         ['POST', 'blog/categories', 'api/v1/blog/categories', true],
         ['PUT', 'blog/categories/{id}', 'api/v1/blog/categories/{id}', true],
         ['DELETE', 'blog/categories/{id}', 'api/v1/blog/categories/{id}', true],
+        // The product's blog authors (owner 2026-12-19): a list its admins manage; each post picks one.
+        ['GET', 'blog/authors', 'api/v1/blog/authors', false],
+        ['GET', 'blog/authors/{id}', 'api/v1/blog/authors/{id}', false],
+        ['POST', 'blog/authors', 'api/v1/blog/authors', true],
+        ['PUT', 'blog/authors/{id}', 'api/v1/blog/authors/{id}', true],
+        ['DELETE', 'blog/authors/{id}', 'api/v1/blog/authors/{id}', true],
 
         // Blog posts (S4b, growth-service v0.39.0 S2b): list (?status, ?category, ?q pass through), readiness check,
         // show, create, update (the revision guard answers a conflict), delete. Reads and the check carry no actor.

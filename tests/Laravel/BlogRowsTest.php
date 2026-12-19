@@ -22,6 +22,17 @@ class BlogRowsTest extends TestCase
         $this->assertSame(['DELETE', 'blog/categories/{id}', 'api/v1/blog/categories/{id}', true], $rows['DELETE blog/categories/{id}']);
     }
 
+    public function test_the_author_rows_mirror_the_services_routes_with_the_actor_on_every_change(): void
+    {
+        $rows = collect(GrowthRoutes::TABLE)->keyBy(fn (array $r) => $r[0].' '.$r[1]);
+
+        $this->assertSame(['GET', 'blog/authors', 'api/v1/blog/authors', false], $rows['GET blog/authors']);
+        $this->assertSame(['GET', 'blog/authors/{id}', 'api/v1/blog/authors/{id}', false], $rows['GET blog/authors/{id}']);
+        $this->assertSame(['POST', 'blog/authors', 'api/v1/blog/authors', true], $rows['POST blog/authors']);
+        $this->assertSame(['PUT', 'blog/authors/{id}', 'api/v1/blog/authors/{id}', true], $rows['PUT blog/authors/{id}']);
+        $this->assertSame(['DELETE', 'blog/authors/{id}', 'api/v1/blog/authors/{id}', true], $rows['DELETE blog/authors/{id}']);
+    }
+
     public function test_the_post_rows_mirror_the_services_s2b_routes(): void
     {
         $rows = collect(GrowthRoutes::TABLE)->keyBy(fn (array $r) => $r[0].' '.$r[1]);
