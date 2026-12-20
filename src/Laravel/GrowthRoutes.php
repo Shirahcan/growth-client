@@ -229,6 +229,8 @@ final class GrowthRoutes
         // S2c-1 (growth-service v0.41.0): publish now or at a time (optional `at` passes through), and unpublish.
         ['POST', 'blog/posts/{id}/publish', 'api/v1/blog/posts/{id}/publish', true],
         ['POST', 'blog/posts/{id}/unpublish', 'api/v1/blog/posts/{id}/unpublish', true],
+        // Growth go-live 05 (2026-12-20): move a published post to a new address; the old one keeps redirecting.
+        ['POST', 'blog/posts/{id}/address', 'api/v1/blog/posts/{id}/address', true],
         // The designed post as a document for the shared page editor (growth-service v0.42.0, S3c). Reads, previews and
         // checks carry no actor; saving, publishing and discarding the draft carry one.
         ['GET', 'blog/posts/{id}/document', 'api/v1/blog/posts/{id}/document', false],
