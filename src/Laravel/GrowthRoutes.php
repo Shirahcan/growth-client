@@ -264,6 +264,9 @@ final class GrowthRoutes
         ['POST', 'blog/posts/{id}/channels/{channel}', 'api/v1/blog/posts/{id}/channels/{channel}', true, 90],
         ['PATCH', 'blog/posts/{id}/channels/{channel}', 'api/v1/blog/posts/{id}/channels/{channel}', true],
         ['POST', 'blog/posts/{id}/channels/{channel}/copied', 'api/v1/blog/posts/{id}/channels/{channel}/copied', true],
+        // Share this post, guided (Portify growth-retire-and-share 06b): the author marks a version as posted, or undoes it.
+        ['POST', 'blog/posts/{id}/channels/{channel}/shared', 'api/v1/blog/posts/{id}/channels/{channel}/shared', true],
+        ['DELETE', 'blog/posts/{id}/channels/{channel}/shared', 'api/v1/blog/posts/{id}/channels/{channel}/shared', true],
         // A post written in the plain editor becomes a design (growth-service v0.53.0, pml HtmlToPml): no model call, so
         // the default timeout. Body {dry_run?: bool}; the actor is recorded.
         ['POST', 'blog/posts/{id}/convert', 'api/v1/blog/posts/{id}/convert', true],
