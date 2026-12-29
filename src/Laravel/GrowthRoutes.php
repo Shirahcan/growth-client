@@ -51,6 +51,8 @@ final class GrowthRoutes
         // The everyday pages (2026-12-29): where Growth opens, news past its best day, and one list of what was written.
         ['GET', 'everyday/week', 'api/v1/everyday/week', false],
         ['GET', 'everyday/older-news', 'api/v1/everyday/older-news', false],
+        ['GET', 'everyday/news/{id}', 'api/v1/everyday/news/{id}', false],
+        ['POST', 'everyday/letters', 'api/v1/everyday/letters', true],
         ['POST', 'everyday/news/{id}/bring-back', 'api/v1/everyday/news/{id}/bring-back', true],
         ['GET', 'everyday/written', 'api/v1/everyday/written', false],
 
