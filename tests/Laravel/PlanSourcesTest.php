@@ -82,6 +82,12 @@ class PlanSourcesTest extends TestCase
         $this->assertFalse($rows['GET stories/{id}'][3]);
         $this->assertSame(['PUT', 'layouts/{key}', 'api/v1/layouts/{key}', true], $rows['PUT layouts/{key}']);
         $this->assertFalse($rows['GET layouts'][3]);
+
+        // The everyday pages (2026-12-29): three reads, and bringing left-out news back says who did it.
+        $this->assertFalse($rows['GET everyday/week'][3]);
+        $this->assertFalse($rows['GET everyday/older-news'][3]);
+        $this->assertFalse($rows['GET everyday/written'][3]);
+        $this->assertTrue($rows['POST everyday/news/{id}/bring-back'][3]);
     }
 }
 
