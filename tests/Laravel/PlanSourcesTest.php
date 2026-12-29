@@ -88,6 +88,10 @@ class PlanSourcesTest extends TestCase
         $this->assertFalse($rows['GET everyday/older-news'][3]);
         $this->assertFalse($rows['GET everyday/written'][3]);
         $this->assertTrue($rows['POST everyday/news/{id}/bring-back'][3]);
+        $this->assertFalse($rows['GET everyday/posts/{uuid}/old'][3]);
+        foreach (['old/use', 'old/leave', 'off'] as $press) {
+            $this->assertTrue($rows["POST everyday/posts/{uuid}/{$press}"][3], "{$press} says who pressed it");
+        }
     }
 }
 

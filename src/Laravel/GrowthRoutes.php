@@ -55,6 +55,13 @@ final class GrowthRoutes
         ['POST', 'everyday/letters', 'api/v1/everyday/letters', true],
         ['POST', 'everyday/news/{id}/bring-back', 'api/v1/everyday/news/{id}/bring-back', true],
         ['GET', 'everyday/written', 'api/v1/everyday/written', false],
+        // One post on the blog (2026-12-30): how it does, an old number put right or left with why, and off the blog. The
+        // reads that compare numbers ask the product back, and putting one right publishes: a longer time.
+        ['GET', 'everyday/posts/{uuid}', 'api/v1/everyday/posts/{uuid}', false, 30],
+        ['GET', 'everyday/posts/{uuid}/old', 'api/v1/everyday/posts/{uuid}/old', false, 40],
+        ['POST', 'everyday/posts/{uuid}/old/use', 'api/v1/everyday/posts/{uuid}/old/use', true, 60],
+        ['POST', 'everyday/posts/{uuid}/old/leave', 'api/v1/everyday/posts/{uuid}/old/leave', true, 40],
+        ['POST', 'everyday/posts/{uuid}/off', 'api/v1/everyday/posts/{uuid}/off', true, 30],
 
         // Plan and Radar (G3a). Every write records who decided (actor).
         ['GET', 'plan/ideas', 'api/v1/plan/ideas', false],
