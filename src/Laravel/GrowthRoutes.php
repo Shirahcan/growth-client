@@ -97,6 +97,12 @@ final class GrowthRoutes
         ['POST', 'everyday/ending/ask', 'api/v1/everyday/ending/ask', true, 60],
         ['POST', 'everyday/ending/let-end', 'api/v1/everyday/ending/let-end', true, 60],
         ['GET', 'everyday/question', 'api/v1/everyday/question', false],
+        // What came of it, and how our pages stand in Google. `clients` asks the product back, so it may take its time.
+        ['GET', 'everyday/results', 'api/v1/everyday/results', false, 30],
+        ['GET', 'everyday/results/clients', 'api/v1/everyday/results/clients', false, 60],
+        ['GET', 'everyday/google', 'api/v1/everyday/google', false, 30],
+        ['GET', 'everyday/google/tells', 'api/v1/everyday/google/tells', false, 30],
+        ['POST', 'everyday/google/leave', 'api/v1/everyday/google/leave', true, 30],
         // The emails somebody new gets by itself, one at a time.
         ['GET', 'everyday/welcome', 'api/v1/everyday/welcome', false],
         ['POST', 'everyday/welcome', 'api/v1/everyday/welcome', true],
