@@ -92,6 +92,14 @@ class PlanSourcesTest extends TestCase
         foreach (['old/use', 'old/leave', 'off'] as $press) {
             $this->assertTrue($rows["POST everyday/posts/{uuid}/{$press}"][3], "{$press} says who pressed it");
         }
+
+        // A newsletter: counting people and drawing it keep nothing; every press that changes something says who.
+        $this->assertFalse($rows['POST everyday/campaigns/{uuid}/who'][3]);
+        $this->assertFalse($rows['POST everyday/welcome/letter'][3]);
+        foreach (['right', 'link', 'picture', 'leave', 'at-once', 'take-back', 'leave-it-there', 'again'] as $press) {
+            $this->assertTrue($rows["POST everyday/campaigns/{uuid}/{$press}"][3], "{$press} says who pressed it");
+        }
+        $this->assertTrue($rows['DELETE everyday/welcome/{uuid}/emails/{n}'][3]);
     }
 }
 

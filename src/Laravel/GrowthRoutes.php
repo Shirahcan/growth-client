@@ -62,6 +62,31 @@ final class GrowthRoutes
         ['POST', 'everyday/posts/{uuid}/old/use', 'api/v1/everyday/posts/{uuid}/old/use', true, 60],
         ['POST', 'everyday/posts/{uuid}/old/leave', 'api/v1/everyday/posts/{uuid}/old/leave', true, 40],
         ['POST', 'everyday/posts/{uuid}/off', 'api/v1/everyday/posts/{uuid}/off', true, 30],
+        // A newsletter in four steps (2026-12-30): who, what they get, does it arrive, when; and what became of it. Trying
+        // its links asks other sites, so that read may take a minute.
+        ['GET', 'everyday/opens-by-hour', 'api/v1/everyday/opens-by-hour', false],
+        ['GET', 'everyday/campaigns/{uuid}', 'api/v1/everyday/campaigns/{uuid}', false, 30],
+        ['POST', 'everyday/campaigns/{uuid}/who', 'api/v1/everyday/campaigns/{uuid}/who', false, 40],
+        ['GET', 'everyday/campaigns/{uuid}/letter', 'api/v1/everyday/campaigns/{uuid}/letter', false, 40],
+        ['POST', 'everyday/campaigns/{uuid}/right', 'api/v1/everyday/campaigns/{uuid}/right', true, 30],
+        ['GET', 'everyday/campaigns/{uuid}/arrives', 'api/v1/everyday/campaigns/{uuid}/arrives', false, 90],
+        ['POST', 'everyday/campaigns/{uuid}/link', 'api/v1/everyday/campaigns/{uuid}/link', true, 40],
+        ['POST', 'everyday/campaigns/{uuid}/picture', 'api/v1/everyday/campaigns/{uuid}/picture', true, 40],
+        ['POST', 'everyday/campaigns/{uuid}/leave', 'api/v1/everyday/campaigns/{uuid}/leave', true, 60],
+        ['POST', 'everyday/campaigns/{uuid}/at-once', 'api/v1/everyday/campaigns/{uuid}/at-once', true, 30],
+        ['POST', 'everyday/campaigns/{uuid}/take-back', 'api/v1/everyday/campaigns/{uuid}/take-back', true, 30],
+        ['POST', 'everyday/campaigns/{uuid}/leave-it-there', 'api/v1/everyday/campaigns/{uuid}/leave-it-there', true, 30],
+        ['POST', 'everyday/campaigns/{uuid}/again', 'api/v1/everyday/campaigns/{uuid}/again', true, 40],
+        // The emails somebody new gets by itself, one at a time.
+        ['GET', 'everyday/welcome', 'api/v1/everyday/welcome', false],
+        ['POST', 'everyday/welcome', 'api/v1/everyday/welcome', true],
+        ['POST', 'everyday/welcome/letter', 'api/v1/everyday/welcome/letter', false, 30],
+        ['POST', 'everyday/welcome/test', 'api/v1/everyday/welcome/test', true, 30],
+        ['GET', 'everyday/welcome/{uuid}', 'api/v1/everyday/welcome/{uuid}', false],
+        ['POST', 'everyday/welcome/{uuid}/turn', 'api/v1/everyday/welcome/{uuid}/turn', true],
+        ['POST', 'everyday/welcome/{uuid}/emails', 'api/v1/everyday/welcome/{uuid}/emails', true],
+        ['PUT', 'everyday/welcome/{uuid}/emails/{n}', 'api/v1/everyday/welcome/{uuid}/emails/{n}', true],
+        ['DELETE', 'everyday/welcome/{uuid}/emails/{n}', 'api/v1/everyday/welcome/{uuid}/emails/{n}', true],
 
         // Plan and Radar (G3a). Every write records who decided (actor).
         ['GET', 'plan/ideas', 'api/v1/plan/ideas', false],
