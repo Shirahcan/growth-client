@@ -55,6 +55,13 @@ final class GrowthRoutes
         ['POST', 'everyday/letters', 'api/v1/everyday/letters', true],
         ['POST', 'everyday/news/{id}/bring-back', 'api/v1/everyday/news/{id}/bring-back', true],
         ['GET', 'everyday/written', 'api/v1/everyday/written', false],
+        // What our writing is made of (2026-12-30): counts, what we offer and where it stands, the official pages; and
+        // somebody or a subject deleted by giving its posts to another (each live post is told to the product).
+        ['GET', 'everyday/made-of', 'api/v1/everyday/made-of', false],
+        ['GET', 'everyday/offers', 'api/v1/everyday/offers', false, 30],
+        ['GET', 'everyday/official-pages', 'api/v1/everyday/official-pages', false],
+        ['POST', 'everyday/authors/{id}/give', 'api/v1/everyday/authors/{id}/give', true, 60],
+        ['POST', 'everyday/subjects/{id}/give', 'api/v1/everyday/subjects/{id}/give', true, 60],
         // One post on the blog (2026-12-30): how it does, an old number put right or left with why, and off the blog. The
         // reads that compare numbers ask the product back, and putting one right publishes: a longer time.
         ['GET', 'everyday/posts/{uuid}', 'api/v1/everyday/posts/{uuid}', false, 30],
