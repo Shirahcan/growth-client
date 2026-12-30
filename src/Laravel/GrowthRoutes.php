@@ -77,6 +77,16 @@ final class GrowthRoutes
         ['POST', 'everyday/campaigns/{uuid}/take-back', 'api/v1/everyday/campaigns/{uuid}/take-back', true, 30],
         ['POST', 'everyday/campaigns/{uuid}/leave-it-there', 'api/v1/everyday/campaigns/{uuid}/leave-it-there', true, 30],
         ['POST', 'everyday/campaigns/{uuid}/again', 'api/v1/everyday/campaigns/{uuid}/again', true, 40],
+        // A notice that shows or waits, and its email before it is kept; what a sign-up page brings, and its short links.
+        ['POST', 'everyday/notices/letter', 'api/v1/everyday/notices/letter', false],
+        ['PUT', 'everyday/notices/{uuid}', 'api/v1/everyday/notices/{uuid}', true],
+        ['DELETE', 'everyday/notices/{uuid}', 'api/v1/everyday/notices/{uuid}', true],
+        ['POST', 'everyday/notices/{uuid}/take-back', 'api/v1/everyday/notices/{uuid}/take-back', true],
+        ['POST', 'everyday/notices/{uuid}/again', 'api/v1/everyday/notices/{uuid}/again', true],
+        ['GET', 'everyday/pages/{uuid}', 'api/v1/everyday/pages/{uuid}', false, 40],
+        ['POST', 'everyday/pages/{uuid}/links', 'api/v1/everyday/pages/{uuid}/links', true],
+        ['PUT', 'everyday/pages/{uuid}/links/{link}', 'api/v1/everyday/pages/{uuid}/links/{link}', true],
+        ['DELETE', 'everyday/pages/{uuid}/links/{link}', 'api/v1/everyday/pages/{uuid}/links/{link}', true],
         // The emails somebody new gets by itself, one at a time.
         ['GET', 'everyday/welcome', 'api/v1/everyday/welcome', false],
         ['POST', 'everyday/welcome', 'api/v1/everyday/welcome', true],
