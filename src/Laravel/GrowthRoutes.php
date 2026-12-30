@@ -87,6 +87,16 @@ final class GrowthRoutes
         ['POST', 'everyday/pages/{uuid}/links', 'api/v1/everyday/pages/{uuid}/links', true],
         ['PUT', 'everyday/pages/{uuid}/links/{link}', 'api/v1/everyday/pages/{uuid}/links/{link}', true],
         ['DELETE', 'everyday/pages/{uuid}/links/{link}', 'api/v1/everyday/pages/{uuid}/links/{link}', true],
+        // Who gets our emails and why, how a list stands, and the last question before a permission ends.
+        ['GET', 'everyday/people', 'api/v1/everyday/people', false, 30],
+        ['GET', 'everyday/people/{uuid}', 'api/v1/everyday/people/{uuid}', false],
+        ['GET', 'everyday/lists', 'api/v1/everyday/lists', false, 30],
+        ['GET', 'everyday/lists/{uuid}', 'api/v1/everyday/lists/{uuid}', false],
+        ['POST', 'everyday/lists/{uuid}/ask-again', 'api/v1/everyday/lists/{uuid}/ask-again', true, 60],
+        ['GET', 'everyday/ending', 'api/v1/everyday/ending', false],
+        ['POST', 'everyday/ending/ask', 'api/v1/everyday/ending/ask', true, 60],
+        ['POST', 'everyday/ending/let-end', 'api/v1/everyday/ending/let-end', true, 60],
+        ['GET', 'everyday/question', 'api/v1/everyday/question', false],
         // The emails somebody new gets by itself, one at a time.
         ['GET', 'everyday/welcome', 'api/v1/everyday/welcome', false],
         ['POST', 'everyday/welcome', 'api/v1/everyday/welcome', true],
