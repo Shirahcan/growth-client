@@ -202,7 +202,7 @@ final class GrowthRoutes
         ['GET', 'landing-pages/{uuid}', 'api/v1/landing-pages/{uuid}', false],
         ['PUT', 'landing-pages/{uuid}', 'api/v1/landing-pages/{uuid}', true],
         ['DELETE', 'landing-pages/{uuid}', 'api/v1/landing-pages/{uuid}', true],
-        ['POST', 'landing-pages/{uuid}/publish', 'api/v1/landing-pages/{uuid}/publish', true],
+        ['POST', 'landing-pages/{uuid}/publish', 'api/v1/landing-pages/{uuid}/publish', true, 60],
         ['POST', 'landing-pages/{uuid}/pause', 'api/v1/landing-pages/{uuid}/pause', true],
         // G7b4a: a designed landing page's design, for the shared page editor (the posts designer's shapes).
         ['GET', 'landing-pages/{uuid}/document', 'api/v1/landing-pages/{uuid}/document', false],
@@ -210,7 +210,7 @@ final class GrowthRoutes
         ['PUT', 'landing-pages/{uuid}/document/settings', 'api/v1/landing-pages/{uuid}/document/settings', true],
         ['POST', 'landing-pages/{uuid}/document/preview', 'api/v1/landing-pages/{uuid}/document/preview', false],
         ['POST', 'landing-pages/{uuid}/document/check', 'api/v1/landing-pages/{uuid}/document/check', false],
-        ['POST', 'landing-pages/{uuid}/document/publish', 'api/v1/landing-pages/{uuid}/document/publish', true],
+        ['POST', 'landing-pages/{uuid}/document/publish', 'api/v1/landing-pages/{uuid}/document/publish', true, 60],
         ['DELETE', 'landing-pages/{uuid}/document/draft', 'api/v1/landing-pages/{uuid}/document/draft', true],
         // G7h-G7k: a landing page's several pages, a child page's design, and what the pages share (after the form, dates).
         // ⚠ pages/order before pages/{page}: the first route that matches answers.
@@ -224,7 +224,7 @@ final class GrowthRoutes
         ['PUT', 'landing-pages/{uuid}/pages/{page}/document/settings', 'api/v1/landing-pages/{uuid}/pages/{page}/document/settings', true],
         ['POST', 'landing-pages/{uuid}/pages/{page}/document/preview', 'api/v1/landing-pages/{uuid}/pages/{page}/document/preview', false],
         ['POST', 'landing-pages/{uuid}/pages/{page}/document/check', 'api/v1/landing-pages/{uuid}/pages/{page}/document/check', false],
-        ['POST', 'landing-pages/{uuid}/pages/{page}/document/publish', 'api/v1/landing-pages/{uuid}/pages/{page}/document/publish', true],
+        ['POST', 'landing-pages/{uuid}/pages/{page}/document/publish', 'api/v1/landing-pages/{uuid}/pages/{page}/document/publish', true, 60],
         ['DELETE', 'landing-pages/{uuid}/pages/{page}/document/draft', 'api/v1/landing-pages/{uuid}/pages/{page}/document/draft', true],
         ['PUT', 'landing-pages/{uuid}/set', 'api/v1/landing-pages/{uuid}/set', true],
         ['GET', 'keyword-links', 'api/v1/keyword-links', false],
@@ -316,8 +316,10 @@ final class GrowthRoutes
         // A post's stats (growth-service 2026-12-16): visits, engaged reads, actions, sources, a trend, conversions.
         ['GET', 'blog/posts/{id}/stats', 'api/v1/blog/posts/{id}/stats', false],
         // S2c-1 (growth-service v0.41.0): publish now or at a time (optional `at` passes through), and unpublish.
-        ['POST', 'blog/posts/{id}/publish', 'api/v1/blog/posts/{id}/publish', true],
-        ['POST', 'blog/posts/{id}/unpublish', 'api/v1/blog/posts/{id}/unpublish', true],
+        // ⚠ Publishing asks the product back about every quoted figure and tells it afterwards: on a busy server that took
+        // more than the default 10 seconds, so the person read "could not be reached" about a post that was live (2026-12-30).
+        ['POST', 'blog/posts/{id}/publish', 'api/v1/blog/posts/{id}/publish', true, 60],
+        ['POST', 'blog/posts/{id}/unpublish', 'api/v1/blog/posts/{id}/unpublish', true, 60],
         // Growth go-live 05 (2026-12-20): move a published post to a new address; the old one keeps redirecting.
         ['POST', 'blog/posts/{id}/address', 'api/v1/blog/posts/{id}/address', true],
         // The designed post as a document for the shared page editor (growth-service v0.42.0, S3c). Reads, previews and
@@ -326,7 +328,7 @@ final class GrowthRoutes
         ['PUT', 'blog/posts/{id}/document', 'api/v1/blog/posts/{id}/document', true],
         ['POST', 'blog/posts/{id}/document/preview', 'api/v1/blog/posts/{id}/document/preview', false],
         ['POST', 'blog/posts/{id}/document/check', 'api/v1/blog/posts/{id}/document/check', false],
-        ['POST', 'blog/posts/{id}/document/publish', 'api/v1/blog/posts/{id}/document/publish', true],
+        ['POST', 'blog/posts/{id}/document/publish', 'api/v1/blog/posts/{id}/document/publish', true, 60],
         ['DELETE', 'blog/posts/{id}/document/draft', 'api/v1/blog/posts/{id}/document/draft', true],
         // The designer's post details panel (growth-service v0.43.0, S3c part 2): read every field, save one.
         ['GET', 'blog/posts/{id}/document/fields', 'api/v1/blog/posts/{id}/document/fields', false],

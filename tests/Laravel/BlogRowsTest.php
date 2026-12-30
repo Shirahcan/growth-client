@@ -45,8 +45,9 @@ class BlogRowsTest extends TestCase
         $this->assertSame(['PUT', 'blog/posts/{id}', 'api/v1/blog/posts/{id}', true], $rows['PUT blog/posts/{id}']);
         $this->assertSame(['DELETE', 'blog/posts/{id}', 'api/v1/blog/posts/{id}', true], $rows['DELETE blog/posts/{id}']);
         $this->assertMatchesRegularExpression('/^'.GrowthRoutes::SEGMENT.'$/', '0198f2c4-5a1b-7c3d-9e8f-0123456789ab', 'a post uuid fits a row segment');
-        $this->assertSame(['POST', 'blog/posts/{id}/publish', 'api/v1/blog/posts/{id}/publish', true], $rows['POST blog/posts/{id}/publish']);
-        $this->assertSame(['POST', 'blog/posts/{id}/unpublish', 'api/v1/blog/posts/{id}/unpublish', true], $rows['POST blog/posts/{id}/unpublish']);
+        // Publishing asks the product about its figures: longer than the default (2026-12-30).
+        $this->assertSame(['POST', 'blog/posts/{id}/publish', 'api/v1/blog/posts/{id}/publish', true, 60], $rows['POST blog/posts/{id}/publish']);
+        $this->assertSame(['POST', 'blog/posts/{id}/unpublish', 'api/v1/blog/posts/{id}/unpublish', true, 60], $rows['POST blog/posts/{id}/unpublish']);
         $this->assertSame(['POST', 'blog/posts/{id}/address', 'api/v1/blog/posts/{id}/address', true], $rows['POST blog/posts/{id}/address']);
         // A copy carries the actor: the new draft names who made it.
         $this->assertSame(['POST', 'blog/posts/{id}/duplicate', 'api/v1/blog/posts/{id}/duplicate', true], $rows['POST blog/posts/{id}/duplicate']);
@@ -61,12 +62,13 @@ class BlogRowsTest extends TestCase
             ['PUT', 'blog/posts/{id}/document', true],
             ['POST', 'blog/posts/{id}/document/preview', false],
             ['POST', 'blog/posts/{id}/document/check', false],
-            ['POST', 'blog/posts/{id}/document/publish', true],
+            ['POST', 'blog/posts/{id}/document/publish', true, 60],
             ['DELETE', 'blog/posts/{id}/document/draft', true],
             ['GET', 'blog/posts/{id}/document/fields', false],
             ['PUT', 'blog/posts/{id}/document/fields/{name}', true],
-        ] as [$method, $path, $actor]) {
-            $this->assertSame([$method, $path, 'api/v1/'.$path, $actor], $rows[$method.' '.$path], $method.' '.$path);
+        ] as $row) {
+            [$method, $path, $actor] = $row;
+            $this->assertSame([$method, $path, 'api/v1/'.$path, $actor, ...array_slice($row, 3)], $rows[$method.' '.$path], $method.' '.$path);
         }
     }
 
