@@ -63,6 +63,8 @@ final class GrowthRoutes
         ['POST', 'everyday/posts/{uuid}/old/leave', 'api/v1/everyday/posts/{uuid}/old/leave', true, 40],
         ['POST', 'everyday/posts/{uuid}/off', 'api/v1/everyday/posts/{uuid}/off', true, 30],
         // Before a post goes on the blog, now or on a day: its address and its one email; then it goes.
+        // Its links are tried then, which asks other sites.
+        ['GET', 'everyday/posts/{uuid}/before', 'api/v1/everyday/posts/{uuid}/before', false, 90],
         ['GET', 'everyday/posts/{uuid}/going', 'api/v1/everyday/posts/{uuid}/going', false, 30],
         ['GET', 'everyday/posts/{uuid}/going/letter', 'api/v1/everyday/posts/{uuid}/going/letter', false, 40],
         ['POST', 'everyday/posts/{uuid}/going/words', 'api/v1/everyday/posts/{uuid}/going/words', true, 40],
