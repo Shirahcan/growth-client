@@ -69,6 +69,8 @@ final class GrowthRoutes
         ['GET', 'everyday/posts/{uuid}/going/letter', 'api/v1/everyday/posts/{uuid}/going/letter', false, 40],
         ['POST', 'everyday/posts/{uuid}/going/words', 'api/v1/everyday/posts/{uuid}/going/words', true, 40],
         ['POST', 'everyday/posts/{uuid}/go', 'api/v1/everyday/posts/{uuid}/go', true, 90],
+        // An open page says every 25 seconds that somebody writes in it (kind, id, window). Nothing is changed.
+        ['POST', 'everyday/writing-in', 'api/v1/everyday/writing-in', true, 10],
         // A newsletter in four steps (2026-12-30): who, what they get, does it arrive, when; and what became of it. Trying
         // its links asks other sites, so that read may take a minute.
         ['GET', 'everyday/opens-by-hour', 'api/v1/everyday/opens-by-hour', false],
