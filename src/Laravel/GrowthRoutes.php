@@ -62,6 +62,12 @@ final class GrowthRoutes
         ['GET', 'everyday/official-pages', 'api/v1/everyday/official-pages', false],
         ['POST', 'everyday/authors/{id}/give', 'api/v1/everyday/authors/{id}/give', true, 60],
         ['POST', 'everyday/subjects/{id}/give', 'api/v1/everyday/subjects/{id}/give', true, 60],
+        // Stories of clients, in their own words. The client's own answer is not here: only the product's page for them sends it.
+        ['GET', 'everyday/stories', 'api/v1/everyday/stories', false],
+        ['GET', 'everyday/stories/{id}', 'api/v1/everyday/stories/{id}', false],
+        ['POST', 'everyday/stories', 'api/v1/everyday/stories', true],
+        ['PUT', 'everyday/stories/{id}', 'api/v1/everyday/stories/{id}', true, 60],
+        ['POST', 'everyday/stories/{id}/looked', 'api/v1/everyday/stories/{id}/looked', true, 60],
         // One post on the blog (2026-12-30): how it does, an old number put right or left with why, and off the blog. The
         // reads that compare numbers ask the product back, and putting one right publishes: a longer time.
         ['GET', 'everyday/posts/{uuid}', 'api/v1/everyday/posts/{uuid}', false, 30],
